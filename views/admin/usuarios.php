@@ -305,7 +305,17 @@ $usuarios = $usuarioController->obtenerUsuarios();
                                                     <button class="boton-ver-registro btn btn-outline-secondary"
                                                         type="button"
                                                         data-bs-toggle="modal"
-                                                        data-bs-target="#modal-detalle-usuario">
+                                                        data-bs-target="#modal-detalle-usuario"
+                                                        data-id="<?= htmlspecialchars((string) $usuario['id_usuario'], ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-nombres="<?= htmlspecialchars($usuario['nombres'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-apellidos="<?= htmlspecialchars($usuario['apellidos'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-documento="<?= htmlspecialchars($usuario['documento'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-correo="<?= htmlspecialchars($usuario['correo'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-estado="<?= htmlspecialchars($usuario['estado'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-centro="<?= htmlspecialchars($usuario['centro'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-tipo-cuenta="<?= htmlspecialchars($usuario['tipo_cuenta'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-id-rol="<?= htmlspecialchars((string) ($usuario['id_rol'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                                                        data-fecha-registro="<?= htmlspecialchars((string) ($usuario['fecha_registro'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
 
                                                         <i class="bi bi-eye"></i>
 
@@ -369,53 +379,50 @@ $usuarios = $usuarioController->obtenerUsuarios();
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Nombre completo</p>
-                                            <p>Cristian Camilo Duque Orozco</p>
+                                            <p id="ver-nombre-completo">--</p>
                                         </div>
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Número de documento</p>
-                                            <p>1065544332</p>
+                                            <p id="ver-documento">--</p>
                                         </div>
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Correo electrónico</p>
-                                            <p>samuel@gmail.com</p>
+                                            <p id="ver-correo">--</p>
                                         </div>
 
-                                        <!-- dato replicado para mostrar el rol del usuario -->
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Rol</p>
-                                            <p>Usuario</p>
-                                        </div>
-
-                                        <!-- dato replicado para mostrar el teléfono de vigilantes -->
-                                        <div class="col-md-6">
-                                            <p class="fw-bold mb-1">Teléfono (para vigilantes)</p>
-                                            <p>No aplica</p>
+                                            <p id="ver-rol">--</p>
                                         </div>
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Estado</p>
-                                            <p>Activo</p>
+                                            <p id="ver-estado">--</p>
                                         </div>
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Centro</p>
-                                            <p>CTGI</p>
+                                            <p id="ver-centro">--</p>
                                         </div>
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Tipo de registro</p>
-                                            <p>Permanente</p>
+                                            <p id="ver-tipo-cuenta">--</p>
                                         </div>
 
                                         <div class="col-md-6">
                                             <p class="fw-bold mb-1">Fecha de registro</p>
-                                            <p>11/11/2026 - 19:56</p>
+                                            <p id="ver-fecha-registro">--</p>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <p class="fw-bold mb-1">ID de usuario</p>
+                                            <p id="ver-id-usuario">--</p>
                                         </div>
 
                                     </div>
-
 
                                     <!-- dispositivos registrados -->
                                     <div class="detalle-dispositivos">
@@ -462,7 +469,6 @@ $usuarios = $usuarioController->obtenerUsuarios();
                                             Vehículos registrados (0)
                                         </h3>
                                     </div>
-
 
                                 </div>
 
