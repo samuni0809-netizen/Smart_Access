@@ -26,3 +26,52 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+// Mostrar los datos del usuario seleccionado
+document.addEventListener('DOMContentLoaded', function () {
+
+    const botonesVer = document.querySelectorAll('.boton-ver-registro');
+
+    const nombreCompleto = document.getElementById('ver-nombre-completo');
+    const documento = document.getElementById('ver-documento');
+    const correo = document.getElementById('ver-correo');
+    const rol = document.getElementById('ver-rol');
+    const estado = document.getElementById('ver-estado');
+    const centro = document.getElementById('ver-centro');
+    const tipoCuenta = document.getElementById('ver-tipo-cuenta');
+    const fechaRegistro = document.getElementById('ver-fecha-registro');
+    const idUsuario = document.getElementById('ver-id-usuario');
+
+    botonesVer.forEach(function (boton) {
+
+        boton.addEventListener('click', function () {
+
+            nombreCompleto.textContent =
+                boton.dataset.nombres + ' ' + boton.dataset.apellidos;
+
+            documento.textContent = boton.dataset.documento;
+            correo.textContent = boton.dataset.correo;
+
+            estado.textContent = boton.dataset.estado;
+            centro.textContent = boton.dataset.centro;
+
+            tipoCuenta.textContent = boton.dataset.tipoCuenta;
+            fechaRegistro.textContent = boton.dataset.fechaRegistro;
+            idUsuario.textContent = boton.dataset.id;
+
+            // Mostrar el nombre del rol según su ID
+            if (boton.dataset.idRol === '1') {
+                rol.textContent = 'Usuario';
+            } else if (boton.dataset.idRol === '2') {
+                rol.textContent = 'Vigilante';
+            } else if (boton.dataset.idRol === '3') {
+                rol.textContent = 'Administrador';
+            } else {
+                rol.textContent = 'No definido';
+            }
+
+        });
+
+    });
+
+});
